@@ -47,11 +47,31 @@
     'nav.label': t('Sections', 'Secciones'),
     'nav.today': t('Your cycle today', 'Tu ciclo hoy'),
     'nav.hormones': t('Hormones', 'Hormonas'),
+    'nav.atlas': t('3D Atlas', 'Atlas 3D'),
     'nav.quiz': t('Myth or fact?', '¿Mito o realidad?'),
     'nav.phases': t('Phases', 'Fases'),
     'nav.help': t('When to get help', 'Cuándo pedir ayuda'),
     'nav.sources': t('Sources', 'Fuentes'),
     'lang.label': t('Language', 'Idioma'),
+
+    'atlas.eyebrow': t('Interactive 3D model', 'Modelo 3D interactivo'),
+    'atlas.title': t(
+      'Cycle Atlas — 3D reproductive anatomy',
+      'Atlas del Ciclo — Anatomía reproductiva 3D'
+    ),
+    'atlas.intro': t(
+      'Rotate the 3D model, switch between cutaway, exterior and X-ray views, scrub through hormones day by day, or compare a standard cycle with fertilization.',
+      'Gira el modelo 3D, alterna entre vista en corte, exterior y rayos X, recorre las hormonas día a día o compara un ciclo estándar con la fecundación.'
+    ),
+    'atlas.openFull': t('Open full screen', 'Abrir en pantalla completa'),
+    'atlas.frameTitle': t(
+      'Cycle Atlas — Interactive 3D reproductive anatomy',
+      'Atlas del Ciclo — Anatomía reproductiva 3D interactiva'
+    ),
+    'atlas.note': t(
+      'Educational model only; runs entirely in your browser with no external requests.',
+      'Modelo educativo únicamente; funciona por completo en tu navegador sin peticiones externas.'
+    ),
 
     'hero.eyebrow': t(
       'A plain-language guide with evidence labels',

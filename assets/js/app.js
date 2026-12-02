@@ -347,6 +347,7 @@
     if (phaseId !== state.tab) {
       selectTab(phaseId, false);
     }
+    syncAtlas(true);
   }
 
   function phaseFromHash(hash) {
@@ -635,6 +636,39 @@
   /* Start-up                                                            */
   /* ------------------------------------------------------------------ */
 
+  function syncAtlas(syncDay) {
+    var cycle = currentCycle();
+    var openLink = byId('atlas-open');
+    if (openLink) {
+      openLink.setAttribute(
+        'href',
+        'cycle-atlas/index.html?lang=' +
+          encodeURIComponent(state.lang) +
+          '&day=' +
+          encodeURIComponent(state.day) +
+          '&length=' +
+          encodeURIComponent(cycle.cycleLength)
+      );
+    }
+    var frame = byId('atlas-frame');
+    if (frame && frame.contentWindow) {
+      try {
+        frame.contentWindow.postMessage(
+          {
+            type: 'inphase-sync',
+            lang: state.lang,
+            cycleLength: cycle.cycleLength,
+            day: state.day,
+            syncDay: Boolean(syncDay)
+          },
+          root.location.origin
+        );
+      } catch (error) {
+        /* Cross-origin or file:// frames ignore postMessage cleanly. */
+      }
+    }
+  }
+
   /** Render every section in page order, so sources are numbered as they first appear. */
   function renderAll() {
     var cycle = currentCycle();
@@ -661,6 +695,7 @@
     renderSources();
     renderErrors();
     byId('forget').hidden = !state.inputs;
+    syncAtlas(false);
   }
 
   function init() {
@@ -680,6 +715,12 @@
         setLanguage(button.getAttribute('data-lang'));
       });
     });
+    var atlasFrame = byId('atlas-frame');
+    if (atlasFrame) {
+      atlasFrame.addEventListener('load', function () {
+        syncAtlas(false);
+      });
+    }
     bindTabs();
 
     renderAll();

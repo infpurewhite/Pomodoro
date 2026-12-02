@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#17141c" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="no-referrer">
   <!-- Everything is served from this folder: no analytics, fonts or scripts from other sites. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; base-uri 'self'; form-action 'none'">
   <meta property="og:type" content="website">
   <meta property="og:title" content="In Phase · Understand your cycle, phase by phase">
   <meta property="og:description" content="An evidence-labelled guide to mood, nutrition, exercise and productivity across the menstrual cycle, with a cycle explorer and a myth-or-fact game. English and Spanish.">
@@ -36,6 +36,7 @@
       <nav class="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
         <a href="#tool" data-i18n="nav.today">Your cycle today</a>
         <a href="#hormones" data-i18n="nav.hormones">Hormones</a>
+        <a href="#atlas" data-i18n="nav.atlas">3D Atlas</a>
         <a href="#quiz" data-i18n="nav.quiz">Myth or fact?</a>
         <a href="#phases" data-i18n="nav.phases">Phases</a>
         <a href="#help" data-i18n="nav.help">When to get help</a>
@@ -169,6 +170,23 @@
             </details>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted atlas-section" id="atlas" aria-labelledby="atlas-title">
+      <div class="container">
+        <div class="atlas-head">
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="atlas.eyebrow">Interactive 3D model</p>
+            <h2 id="atlas-title" data-i18n="atlas.title">Cycle Atlas — 3D reproductive anatomy</h2>
+            <p class="section-intro" data-i18n="atlas.intro">Rotate the 3D model, switch between cutaway, exterior and X-ray views, scrub through hormones day by day, or compare a standard cycle with fertilization.</p>
+          </div>
+          <a class="btn btn-quiet atlas-open" id="atlas-open" href="cycle-atlas/index.html" target="_blank" rel="noopener noreferrer" data-i18n="atlas.openFull">Open full screen</a>
+        </div>
+        <div class="card atlas-card">
+          <iframe class="atlas-frame" id="atlas-frame" src="cycle-atlas/index.html" title="Cycle Atlas — Interactive 3D reproductive anatomy" data-i18n-attr="title:atlas.frameTitle" loading="lazy"></iframe>
+        </div>
+        <p class="atlas-note" data-i18n="atlas.note">Educational model only; runs entirely in your browser with no external requests.</p>
       </div>
     </section>
 

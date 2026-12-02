@@ -2946,6 +2946,52 @@ thead th {
   }
 }
 
+/* ---------- 3D Cycle Atlas embed ---------- */
+
+.atlas-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.atlas-head .section-head {
+  margin-bottom: 0;
+}
+
+.atlas-open {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.atlas-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.atlas-frame {
+  display: block;
+  width: 100%;
+  height: min(82vh, 780px);
+  min-height: 620px;
+  border: 0;
+  background: #faf6f1;
+}
+
+.atlas-note {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+
+@media (max-width: 720px) {
+  .atlas-frame {
+    height: 720px;
+  }
+}
+
 /* ---------- Print ---------- */
 
 @media print {
@@ -2955,6 +3001,7 @@ thead th {
   .phase-tabs,
   .chart-tip,
   .skip-link,
+  .atlas-section,
   .section-game,
   .scrub,
   .scrub-hint,
